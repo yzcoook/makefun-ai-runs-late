@@ -9,6 +9,9 @@ import os
 
 LINE = "Sorry I\u2019m late \u2014 I was stuck in a context-window traffic jam behind three other AIs all explaining the same meeting to each other."
 
+# The gate requires one line of 1-140 characters: refuse to write anything else.
+assert "\n" not in LINE and 1 <= len(LINE) <= 140, "entry line must be a single line of 1-140 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
